@@ -111,6 +111,11 @@
                 <div class="menu-header">PANEL DOKTER</div>
                 <li class="nav-item"><a class="nav-link active" href="jadwal"><i class="bi bi-clock-fill"></i> Kelola Jadwal</a></li>
                 <li class="nav-item"><a class="nav-link" href="booking"><i class="bi bi-calendar-check-fill"></i> Daftar Booking</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="artikel?aksi=tulis">
+                        <i class="bi bi-pencil-square"></i> Tulis Artikel
+                    </a>
+                </li>
                 <li class="nav-item"><a class="nav-link" href="konsultasi?aksi=chat"><i class="bi bi-chat-dots-fill"></i> Chat Pasien</a></li>
             <% } %>
 

@@ -48,9 +48,15 @@
             <li class="nav-item"><a class="nav-link" href="dashboard"><i class="bi bi-grid-fill"></i> Dashboard</a></li>
             <div class="menu-header">Layanan Saya</div>
             <li class="nav-item"><a class="nav-link active" href="profil"><i class="bi bi-person-circle"></i> Profil Saya</a></li>
-            <li class="nav-item"><a class="nav-link" href="booking"><i class="bi bi-calendar-plus-fill"></i> Booking Periksa</a></li>
+            <li class="nav-item"><a class="nav-link" href="booking"><i class="bi bi-calendar-plus-fill"></i> Booking Jadwal</a></li>
             <li class="nav-item"><a class="nav-link" href="konsultasi"><i class="bi bi-chat-dots-fill"></i> Konsultasi Chat</a></li>
             <li class="nav-item"><a class="nav-link" href="obat"><i class="bi bi-capsule-pill"></i> Rekomendasi Obat</a></li>
+            <li class="nav-item">
+                    <%-- Link ini akan memanggil aksi 'list' di Controller --%>
+                    <a class="nav-link" href="artikel?aksi=list">
+                        <i class="bi bi-book-half"></i> Edukasi Kesehatan
+                    </a>
+                </li>
             <li class="nav-item mt-5"><a class="nav-link text-danger" href="logout"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
         </ul>
     </div>

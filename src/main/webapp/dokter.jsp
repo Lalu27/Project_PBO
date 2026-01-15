@@ -110,29 +110,72 @@
             min-height: 100vh;
         }
 
-        .card-stat {
+        /* DESAIN TABEL PREMIUM */
+        .card-table {
             border: none;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
             overflow: hidden;
             background: white;
-            transition: transform 0.3s;
-            position: relative;
         }
-        
-        .card-stat:hover { transform: translateY(-5px); }
-        
-        .bg-gradient-blue { background: linear-gradient(135deg, #0061f2 0%, #6900c7 100%); }
-        .bg-gradient-green { background: linear-gradient(135deg, #00ac69 0%, #00cfd5 100%); }
-        .bg-gradient-orange { background: linear-gradient(135deg, #f4a100 0%, #e81500 100%); }
-        .bg-gradient-purple { background: linear-gradient(135deg, #6900c7 0%, #ac25f4 100%); }
-        
-        .icon-bg { position: absolute; right: -10px; bottom: -10px; font-size: 5rem; opacity: 0.15; transform: rotate(-10deg); z-index: 1; }
-        .stat-value { font-size: 2.5rem; font-weight: 700; margin-bottom: 5px; line-height: 1; color: white; position: relative; z-index: 2;}
-        .stat-label { color: white; opacity: 0.9; position: relative; z-index: 2; }
-        .stat-link { color: white; text-decoration: none; font-size: 0.85rem; background: rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 20px; display: inline-block; margin-top: 10px; position: relative; z-index: 2; }
-        
-        .banner-obat { background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%); border-radius: 20px; padding: 40px; color: white; position: relative; overflow: hidden; margin-top: 30px; }
+
+        .table thead th {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 15px 20px;
+            border: none;
+        }
+
+        .table tbody td {
+            padding: 15px 20px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        /* AVATAR SYSTEM */
+        .avatar-doc {
+            width: 40px;
+            height: 40px;
+            background: rgba(105, 0, 199, 0.1);
+            color: var(--secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* SPECIALIST BADGE */
+        .badge-soft-info { 
+            background: rgba(0, 207, 213, 0.1); 
+            color: #008a8e; 
+            padding: 6px 12px; 
+            border-radius: 8px; 
+            font-weight: 600; 
+            font-size: 0.75rem; 
+            display: inline-block;
+        }
+
+        .btn-action {
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.2s;
+            border: 1px solid #e2e8f0;
+            background: white;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
     </style>
 </head>
 <body>
@@ -144,7 +187,7 @@
 
         <ul class="nav flex-column">
             <li class="nav-item">
-                <a class="nav-link active" href="dashboard"><i class="bi bi-grid-fill"></i> Dashboard</a>
+                <a class="nav-link" href="dashboard"><i class="bi bi-grid-fill"></i> Dashboard</a>
             </li>
 
             <%-- SIDEBAR PASIEN (USER) --%>
@@ -167,11 +210,16 @@
             <% if ("admin".equals(role)) { %>
                 <div class="menu-header">ADMINISTRATOR</div>
                 <li class="nav-item"><a class="nav-link" href="pasien"><i class="bi bi-people-fill"></i> Data Pasien</a></li>
-                <li class="nav-item"><a class="nav-link" href="dokter"><i class="bi bi-people-fill"></i> Data Dokter</a></li>
+                <li class="nav-item"><a class="nav-link active" href="dokter"><i class="bi bi-people-fill"></i> Data Dokter</a></li>
                 <li class="nav-item"><a class="nav-link" href="booking"><i class="bi bi-clipboard-data-fill"></i> Monitoring Booking</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="artikel?aksi=list">
+                        <i class="bi bi-collection-play"></i> Kelola Artikel
+                    </a>
+                </li>
             <% } %>
 
-            <li class="nav-item mt-5">
+            <li class="nav-item mt-auto pt-5">
                 <a class="nav-link text-danger" href="logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
             </li>
         </ul>
@@ -179,69 +227,95 @@
 
     <div class="content">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h3 class="fw-bold mb-0">👨‍⚕️ Data Dokter</h3>
-            <button class="btn btn-primary shadow-sm" data-bs-toggle="modal" data-bs-target="#tambahModal">
+            <div>
+                <h3 class="fw-bold mb-0 text-dark">👨‍⚕️ Manajemen Tenaga Medis</h3>
+                <p class="text-muted small mb-0">Kelola daftar dokter dan spesialisasi Klinik Sehat.</p>
+            </div>
+            <button class="btn btn-primary rounded-pill px-4 shadow-sm fw-bold" data-bs-toggle="modal" data-bs-target="#tambahModal">
                 <i class="bi bi-plus-lg me-2"></i> Tambah Dokter
             </button>
         </div>
         
         <div class="card card-table">
             <div class="card-body p-0">
-                <table class="table table-hover mb-0">
-                    <thead>
-                        <tr>
-                            <th class="ps-4">No</th>
-                            <th>Nama Dokter</th>
-                            <th>Spesialis</th>
-                            <th>Telepon</th>
-                            <th class="text-center">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <%
-                            List<Dokter> list = (List<Dokter>) request.getAttribute("listDokter");
-                            if (list != null && !list.isEmpty()) {
-                                int no = 1;
-                                for (Dokter d : list) {
-                        %>
-                        <tr>
-                            <td class="ps-4"><%= no++ %></td>
-                            <td class="fw-bold text-primary"><%= d.getNamaDokter() %></td>
-                            <td><span class="badge bg-info bg-opacity-10 text-info"><%= d.getSpesialis() %></span></td>
-                            <td><%= d.getTelepon() %></td>
-                            <td class="text-center">
-                                <button class="btn btn-warning btn-sm text-white" data-bs-toggle="modal" data-bs-target="#editModal<%= d.getIdDokter() %>"><i class="bi bi-pencil-square"></i></button>
-                                <a href="dokter?aksi=hapus&id=<%= d.getIdDokter() %>" class="btn btn-danger btn-sm" onclick="return confirm('Hapus dokter ini?')"><i class="bi bi-trash"></i></a>
-                            </td>
-                        </tr>
-                        
-                        <div class="modal fade" id="editModal<%= d.getIdDokter() %>" tabindex="-1">
-                            </div>
-                        
-                        <% 
-                                }
-                            } else { 
-                        %>
-                        <tr><td colspan="5" class="text-center py-5 text-muted">Belum ada data dokter.</td></tr>
-                        <% } %>
-                    </tbody>
-                </table>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">No</th>
+                                <th>Informasi Dokter</th>
+                                <th>Bidang Spesialis</th>
+                                <th>Kontak Utama</th>
+                                <th class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <%
+                                List<Dokter> list = (List<Dokter>) request.getAttribute("listDokter");
+                                if (list != null && !list.isEmpty()) {
+                                    int no = 1;
+                                    for (Dokter d : list) {
+                            %>
+                            <tr>
+                                <td class="ps-4 text-muted small"><%= no++ %></td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="avatar-doc shadow-sm">Dr</div>
+                                        <div>
+                                            <div class="fw-bold text-dark"><%= d.getNamaDokter() %></div>
+                                            <small class="text-muted">DocID: #DOC-0<%= d.getIdDokter() %></small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge-soft-info text-uppercase"><%= d.getSpesialis() %></span></td>
+                                <td><div class="fw-bold small text-dark"><i class="bi bi-whatsapp text-success me-1"></i><%= d.getTelepon() == null || d.getTelepon().isEmpty() ? "-" : d.getTelepon() %></div></td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <button class="btn-action text-warning" data-bs-toggle="modal" data-bs-target="#editModal<%= d.getIdDokter() %>" title="Edit"><i class="bi bi-pencil-square"></i></button>
+                                        <a href="dokter?aksi=hapus&id=<%= d.getIdDokter() %>" class="btn-action text-danger" onclick="return confirm('Hapus data dokter ini?')" title="Hapus"><i class="bi bi-trash"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <% 
+                                    }
+                                } else { 
+                            %>
+                            <tr><td colspan="5" class="text-center py-5 text-muted small">Belum ada data dokter terdaftar.</td></tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
-    
+
     <div class="modal fade" id="tambahModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header bg-primary text-white"><h5 class="modal-title">Tambah Dokter</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 24px;">
+                <div class="modal-header bg-primary text-white border-0 py-3 px-4" style="border-radius: 24px 24px 0 0;">
+                    <h5 class="modal-title fw-bold fs-6"><i class="bi bi-person-plus-fill me-2"></i>Tambah Dokter Baru</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
                 <form action="dokter" method="POST">
                     <input type="hidden" name="aksi" value="tambah">
-                    <div class="modal-body">
-                        <div class="mb-3"><label>Nama Dokter</label><input type="text" name="nama" class="form-control" required></div>
-                        <div class="mb-3"><label>Spesialis</label><input type="text" name="spesialis" class="form-control" required></div>
-                        <div class="mb-3"><label>Telepon</label><input type="text" name="telepon" class="form-control"></div>
+                    <div class="modal-body p-4">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted">Nama Lengkap Dokter</label>
+                            <input type="text" name="nama" class="form-control py-2" placeholder="Contoh: Dr. Budi Santoso" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted">Spesialisasi</label>
+                            <input type="text" name="spesialis" class="form-control py-2" placeholder="Contoh: Spesialis Anak" required>
+                        </div>
+                        <div class="mb-0">
+                            <label class="form-label small fw-bold text-muted">Nomor Telepon</label>
+                            <input type="text" name="telepon" class="form-control py-2" placeholder="08...">
+                        </div>
                     </div>
-                    <div class="modal-footer"><button type="submit" class="btn btn-primary">Simpan</button></div>
+                    <div class="modal-footer border-0 p-4 pt-0">
+                        <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal" style="border-radius: 12px;">Batal</button>
+                        <button type="submit" class="btn btn-primary px-4 shadow-sm" style="border-radius: 12px;">Simpan Data</button>
+                    </div>
                 </form>
             </div>
         </div>

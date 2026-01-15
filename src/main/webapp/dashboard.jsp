@@ -156,6 +156,12 @@
                 <li class="nav-item"><a class="nav-link" href="booking"><i class="bi bi-calendar-plus-fill"></i>Booking Jadwal</a></li>
                 <li class="nav-item"><a class="nav-link" href="konsultasi?aksi=chat"><i class="bi bi-chat-dots-fill"></i> Konsultasi Chat</a></li>
                 <li class="nav-item"><a class="nav-link" href="obat"><i class="bi bi-capsule-pill"></i> Rekomendasi Obat</a></li>
+                <li class="nav-item">
+                    <%-- Link ini akan memanggil aksi 'list' di Controller --%>
+                    <a class="nav-link" href="artikel?aksi=list">
+                        <i class="bi bi-book-half"></i> Edukasi Kesehatan
+                    </a>
+                </li>
                 <% } %>
 
             <%-- SIDEBAR DOKTER --%>
@@ -163,6 +169,11 @@
                 <div class="menu-header">PANEL DOKTER</div>
                 <li class="nav-item"><a class="nav-link" href="jadwal"><i class="bi bi-clock-fill"></i> Kelola Jadwal</a></li>
                 <li class="nav-item"><a class="nav-link" href="booking"><i class="bi bi-calendar-check-fill"></i> Daftar Booking</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="artikel?aksi=tulis">
+                        <i class="bi bi-pencil-square"></i> Tulis Artikel
+                    </a>
+                </li>
                 <li class="nav-item"><a class="nav-link" href="konsultasi?aksi=chat"><i class="bi bi-chat-dots-fill"></i> Chat Pasien</a></li>
             <% } %>
 
@@ -172,6 +183,11 @@
                 <li class="nav-item"><a class="nav-link" href="pasien"><i class="bi bi-people-fill"></i> Data Pasien</a></li>
                 <li class="nav-item"><a class="nav-link" href="dokter"><i class="bi bi-people-fill"></i> Data Dokter</a></li>
                 <li class="nav-item"><a class="nav-link" href="booking"><i class="bi bi-clipboard-data-fill"></i> Monitoring Booking</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="artikel?aksi=list">
+                        <i class="bi bi-collection-play"></i> Kelola Artikel
+                    </a>
+                </li>
             <% } %>
 
             <li class="nav-item mt-5">

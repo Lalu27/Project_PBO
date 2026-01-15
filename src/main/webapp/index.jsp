@@ -1,5 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ page import="model.User" %>
+<%@page import="dao.ArtikelDAO"%>
+<%@page import="model.Artikel"%>
+<%@page import="java.util.List"%>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -130,6 +133,7 @@
                 <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
                 <li class="nav-item"><a class="nav-link" href="#galeri">Galeri</a></li>
                 <li class="nav-item"><a class="nav-link" href="#fitur">Layanan</a></li>
+                <li class="nav-item"><a class="nav-link active" href="#artikel">Edukasi</a></li>
             </ul>
             <div class="ms-lg-4 d-flex gap-2">
                 <%
@@ -259,6 +263,66 @@
         </div>
     </div>
 </section>
+<%
+    // Mengambil data artikel terbaru melalui DAO
+    ArtikelDAO artDAO = new ArtikelDAO();
+    List<Artikel> daftarArtikel = artDAO.getAll(); // Kita ambil semua artikel terbaru
+%>
+<section id="artikel" class="bg-light">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h6 class="text-primary fw-bold text-uppercase" style="letter-spacing: 2px;">Edukasi Kesehatan</h6>
+            <h2 class="fw-bold">Artikel Terbaru dari Dokter Kami</h2>
+            <p class="text-muted">Dapatkan tips dan informasi kesehatan terpercaya langsung dari ahlinya.</p>
+        </div>
+
+        <div class="row g-4">
+            <% if (daftarArtikel != null && !daftarArtikel.isEmpty()) { 
+                for (Artikel art : daftarArtikel) { %>
+                <div class="col-md-4" data-aos="zoom-in">
+                    <div class="card border-0 shadow-sm h-100 rounded-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=500&q=80" 
+                             class="card-img-top" style="height: 200px; object-fit: cover;">
+                        
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill small fw-bold">
+                                    <%= art.getKategori() %>
+                                </span>
+                                <small class="text-muted"><%= art.getTanggalPublikasi() %></small>
+                            </div>
+                            
+                            <%-- Di dalam looping artikel di index.jsp --%>
+                            <h5 class="fw-bold mb-3">
+                                <a href="artikel?aksi=detail&id=<%= art.getIdArtikel() %>" class="text-decoration-none text-dark">
+                                    <%= art.getJudul() %>
+                                </a>
+                            </h5>
+                            ...
+                            <a href="artikel?aksi=detail&id=<%= art.getIdArtikel() %>" class="btn btn-outline-primary btn-sm rounded-pill">
+                                Baca Selengkapnya
+                            </a>
+                            
+                            <p class="text-muted small mb-4">
+                                <%= art.getKonten().length() > 100 ? art.getKonten().substring(0, 100) + "..." : art.getKonten() %>
+                            </p>
+                            
+                            <div class="d-flex align-items-center mt-auto pt-3 border-top">
+                                <i class="bi bi-person-circle text-primary me-2"></i>
+                                <small class="fw-bold"><%= art.getNamaPenulis() %></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% } 
+            } else { %>
+                <div class="text-center py-5">
+                    <p class="text-muted">Belum ada artikel kesehatan yang diterbitkan.</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</section>            
 <section id="galeri" class="bg-white">
     <div class="container">
         <div class="text-center mb-5">
