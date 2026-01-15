@@ -1,0 +1,157 @@
+/* --- style.css --- */
+
+/* 1. VARIABEL TEMA GLOBAL */
+:root {
+    --primary: #0061f2;      /* Biru Utama */
+    --secondary: #6900c7;    /* Ungu Aksen */
+    --success: #00ac69;      /* Hijau */
+    --info: #00cfd5;         /* Biru Muda */
+    --warning: #f4a100;      /* Kuning/Oranye */
+    --danger: #e81500;       /* Merah */
+    --dark: #1e293b;         /* Teks Gelap */
+    --light: #f2f6fc;        /* Background */
+    --sidebar-width: 280px;
+    --shadow-soft: 0 10px 30px rgba(0,0,0,0.08);
+    --border-radius-lg: 20px;
+}
+
+/* 2. RESET & TYPOGRAPHY */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light);
+    color: var(--dark);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+/* 3. SIDEBAR MODERN */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: white;
+    position: fixed;
+    left: 0; top: 0;
+    padding: 30px 20px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.05);
+    z-index: 1000;
+}
+
+.sidebar-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    padding-left: 10px;
+}
+
+.menu-header {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #94a3b8;
+    margin: 20px 0 10px 15px;
+    font-weight: 600;
+}
+
+.sidebar .nav-link {
+    color: #64748b;
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 5px;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none; /* Penting */
+}
+
+.sidebar .nav-link i { font-size: 1.2rem; }
+
+.sidebar .nav-link:hover {
+    background-color: #f1f5f9;
+    color: var(--primary);
+    transform: translateX(5px);
+}
+
+.sidebar .nav-link.active {
+    background: linear-gradient(45deg, var(--primary), #4e95ff);
+    color: white !important;
+    box-shadow: 0 5px 15px rgba(0, 97, 242, 0.25);
+}
+
+/* 4. CONTENT AREA */
+.content {
+    margin-left: var(--sidebar-width);
+    padding: 40px;
+    min-height: 100vh;
+}
+
+/* 5. MODERN CARDS & STATS */
+.card {
+    border: none;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+.card-header {
+    background-color: white;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding: 25px;
+}
+
+/* Warna Gradient Kartu Dashboard */
+.bg-gradient-blue { background: linear-gradient(135deg, #0061f2 0%, #6900c7 100%); color: white; }
+.bg-gradient-orange { background: linear-gradient(135deg, #f4a100 0%, #e81500 100%); color: white; }
+.bg-gradient-green { background: linear-gradient(135deg, #00ac69 0%, #00cfd5 100%); color: white; }
+.bg-gradient-purple { background: linear-gradient(135deg, #6900c7 0%, #ac25f4 100%); color: white; }
+
+.card-stat .card-body { position: relative; z-index: 2; padding: 30px; }
+.icon-bg {
+    position: absolute; right: -10px; bottom: -10px;
+    font-size: 5rem; opacity: 0.15; transform: rotate(-10deg); z-index: 1;
+}
+.stat-label { font-size: 0.9rem; opacity: 0.9; font-weight: 500; }
+.stat-value { font-size: 2.5rem; font-weight: 700; margin-bottom: 5px; line-height: 1; }
+.stat-link { 
+    color: white; text-decoration: none; font-size: 0.85rem; 
+    background: rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 20px;
+    display: inline-block; margin-top: 10px; transition: 0.2s;
+}
+.stat-link:hover { background: rgba(255,255,255,0.3); }
+
+/* 6. TABEL MODERN */
+.table-container { border-radius: var(--border-radius-lg); overflow: hidden; }
+.table thead th {
+    background-color: #eef6fc; color: var(--primary);
+    font-weight: 700; font-family: 'Poppins', sans-serif;
+    border: none; padding: 15px; text-transform: uppercase; font-size: 0.85rem;
+}
+.table tbody td { padding: 15px; vertical-align: middle; }
+
+/* 7. BUTTONS & BADGES */
+.btn { border-radius: 10px; padding: 10px 20px; font-weight: 600; transition: all 0.3s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.badge { padding: 8px 12px; border-radius: 30px; font-weight: 600; }
+
+/* 8. BANNER OBAT (User) */
+.banner-obat {
+    background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+    border-radius: 20px; padding: 40px; color: white;
+    position: relative; overflow: hidden; margin-top: 30px;
+}
