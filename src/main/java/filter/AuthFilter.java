@@ -17,35 +17,35 @@ public class AuthFilter implements Filter {
         HttpServletRequest req = (HttpServletRequest) request;
         HttpServletResponse res = (HttpServletResponse) response;
         HttpSession session = req.getSession(false);
-        String path = req.getRequestURI(); 
+        
+        // Ambil path relatif (Contoh: /image/me.jpg)
+        String path = req.getRequestURI().substring(req.getContextPath().length());
 
-        // DEBUG KHUSUS - Muncul di tab Apache Tomcat
-        System.out.println(">>> FILTER CEK: " + path);
+        // 1. Cek Login
+        boolean isLoggedIn = (session != null && session.getAttribute("userLogin") != null);
 
-        if (session != null && session.getAttribute("userLogin") != null) {
-            System.out.println(">>> FILTER: User login ditemukan, lanjut ke " + path);
-            chain.doFilter(request, response); 
+        // 2. Daftar Pengecualian (Whitelist)
+        // .toLowerCase() sangat penting agar .JPG (besar) tetap dianggap gambar
+        boolean isPublic = path.equals("/") || 
+                           path.equals("/index.jsp") || 
+                           path.startsWith("/login") || 
+                           path.startsWith("/register") ||
+                           path.toLowerCase().contains("/image/") || // Meloloskan folder image
+                           path.toLowerCase().endsWith(".css") || 
+                           path.toLowerCase().endsWith(".js") ||
+                           path.toLowerCase().endsWith(".jpg") || 
+                           path.toLowerCase().endsWith(".jpeg") || 
+                           path.toLowerCase().endsWith(".png");
+
+        if (isLoggedIn || isPublic) {
+            // Jika sudah login ATAU akses file publik, izinkan lewat
+            chain.doFilter(request, response);
         } else {
-            // Cek Whitelist: Halaman yang boleh diakses tanpa login
-            if (path.contains("login") || path.contains("index") || 
-                path.endsWith(".css") || path.endsWith(".js") || 
-                path.endsWith(".png") || path.endsWith(".jpg")) {
-                
-                chain.doFilter(request, response);
-            } else {
-                System.out.println(">>> FILTER: Tidak ada session! Melempar ke index.");
-                res.sendRedirect(req.getContextPath() + "/index.jsp?auth=failed");
-            }
+            // Jika tidak keduanya, blokir dan lempar ke landing page
+            res.sendRedirect(req.getContextPath() + "/index.jsp?auth=failed");
         }
     }
 
-    @Override
-    public void init(FilterConfig filterConfig) throws ServletException {
-        // Bisa dikosongkan
-    }
-
-    @Override
-    public void destroy() {
-        // Bisa dikosongkan
-    }
+    @Override public void init(FilterConfig f) {}
+    @Override public void destroy() {}
 }

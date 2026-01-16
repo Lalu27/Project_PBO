@@ -208,61 +208,8 @@
         </div>
     </div>
 </section>
-<section id="about" class="bg-white">
-    <div class="container">
-        <div class="text-center mb-5" data-aos="fade-up">
-            <h6 class="text-primary fw-bold text-uppercase" style="letter-spacing: 2px;">Tentang Kami</h6>
-            <h2 class="fw-bold">Tim Pengembang Klinik Sehat</h2>
-            <p class="text-muted mx-auto" style="max-width: 600px;">Kami adalah kelompok mahasiswa yang berdedikasi untuk mengintegrasikan teknologi ke dalam layanan kesehatan masyarakat.</p>
-        </div>
-
-        <div class="row g-4 justify-content-center">
-            <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="100">
-                <div class="card team-card shadow-sm p-4 text-center">
-                    <div class="team-img-wrapper shadow-sm">
-                        <img src="https://ui-avatars.com/api/?name=Nama+Anggota+1&background=0d6efd&color=fff&size=128" alt="Foto Anggota">
-                    </div>
-                    <h5 class="fw-bold mb-1">Nama Anggota 1</h5>
-                    <p class="text-primary small fw-bold mb-2">Project Manager</p>
-                    <p class="text-muted small">Mengkoordinasi seluruh tahapan pengembangan aplikasi.</p>
-                </div>
-            </div>
-
-            <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="200">
-                <div class="card team-card shadow-sm p-4 text-center">
-                    <div class="team-img-wrapper shadow-sm">
-                        <img src="https://ui-avatars.com/api/?name=Nama+Anggota+2&background=198754&color=fff&size=128" alt="Foto Anggota">
-                    </div>
-                    <h5 class="fw-bold mb-1">Nama Anggota 2</h5>
-                    <p class="text-primary small fw-bold mb-2">Backend Developer</p>
-                    <p class="text-muted small">Membangun arsitektur server, database, dan logika aplikasi.</p>
-                </div>
-            </div>
-
-            <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="300">
-                <div class="card team-card shadow-sm p-4 text-center">
-                    <div class="team-img-wrapper shadow-sm">
-                        <img src="image/me.jpg" class="d-block w-100" alt="Foto Anggota">
-                    </div>
-                    <h5 class="fw-bold mb-1">Nama Anggota 3</h5>
-                    <p class="text-primary small fw-bold mb-2">Frontend Developer</p>
-                    <p class="text-muted small">Merancang antarmuka pengguna agar responsif dan modern.</p>
-                </div>
-            </div>
-
-            <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="400">
-                <div class="card team-card shadow-sm p-4 text-center">
-                    <div class="team-img-wrapper shadow-sm">
-                        <img src="https://ui-avatars.com/api/?name=Nama+Anggota+4&background=e81500&color=fff&size=128" alt="Foto Anggota">
-                    </div>
-                    <h5 class="fw-bold mb-1">Nama Anggota 4</h5>
-                    <p class="text-primary small fw-bold mb-2">UI/UX Designer</p>
-                    <p class="text-muted small">Melakukan riset pengguna dan membuat desain visual aplikasi.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<%-- Panggil file about.jsp --%>
+<jsp:include page="about.jsp" />
 <%
     // Mengambil data artikel terbaru melalui DAO
     ArtikelDAO artDAO = new ArtikelDAO();
